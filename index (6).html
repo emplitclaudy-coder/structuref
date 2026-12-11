@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoluIA – Climatisation et intégration de l'IA</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%206%20112%20128%22%3E%3Cpath%20d%3D%22M70%2012%20L120%2041%20L120%2099%20L70%20128%20L20%2099%20L20%2041%20Z%22%20fill%3D%22%23E8F1FA%22%20stroke%3D%22%231F6FB2%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2318A9D8%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M36%2050%20H82%20a9%209%200%201%200%20-9%20-9%22/%3E%3Cpath%20d%3D%22M36%2066%20H94%20a8%208%200%201%201%20-8%208%22/%3E%3Cpath%20d%3D%22M44%2082%20H62%22/%3E%3C/g%3E%3Cpath%20d%3D%22M56%20100%20l9%209%20l20%20-20%22%20fill%3D%22none%22%20stroke%3D%22%233BA55C%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
+<meta name="theme-color" content="#0E3A5F">
+<script>
+// ================== À REMPLIR (2 lignes) ==================
+const SUPABASE_URL = "https://hjuzdrgqbmkkllagvdql.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ZrzaH37N-5G-oqui_pNcjA_ZKY0ewlB";
+// ==========================================================
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root { --bleu:#0E3A5F; --bleu2:#1F6FB2; --cyan:#18A9D8; --clair:#E8F1FA; --fond:#F5F8FC; --texte:#1c2733; --gris:#5f6b7a; --vert:#3BA55C; --vert-texte:#2b7d44; --rouge:#b03a2e; --orange:#c96a16; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fond); color:var(--texte); font-size:17px; line-height:1.45; }
+  header { background:#fff; border-bottom:4px solid var(--cyan); }
+  .haut { max-width:960px; margin:0 auto; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .marque { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .marque img { width:58px; height:auto; display:block; }
+  .marque .nom { font-size:30px; font-weight:800; letter-spacing:-.5px; line-height:1; color:var(--bleu); }
+  .marque .nom span { color:var(--cyan); }
+  .marque .slogan { font-size:14px; color:var(--gris); margin-top:3px; }
+  .nav-site { background:var(--bleu); }
+  .nav-site .int { max-width:960px; margin:0 auto; padding:0 10px; display:flex; gap:2px; overflow-x:auto; }
+  .nav-site button { background:transparent; color:#c9dcef; border-radius:0; padding:14px 14px 11px; font-weight:600; border-bottom:4px solid transparent; white-space:nowrap; }
+  .nav-site button.actif { color:#fff; border-bottom-color:var(--cyan); }
+  @media (max-width:500px) { .nav-site button { font-size:15px; padding:12px 10px 9px; } .marque .nom { font-size:26px; } }
+  .rond { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; }
+  .rond svg { width:26px; height:26px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .r-bleu { background:var(--bleu2); } .r-cyan { background:var(--cyan); } .r-vert { background:var(--vert); } .r-marine { background:var(--bleu); }
+  .services { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:14px; }
+  .service { background:#fff; border-radius:14px; padding:18px; box-shadow:0 1px 4px rgba(14,58,95,.10); display:flex; flex-direction:column; gap:10px; }
+  .service h3 { margin:0; }
+  .service p { margin:0; color:var(--gris); font-size:16px; }
+  .hero { background:var(--bleu); color:#fff; border-radius:14px; padding:24px; display:grid; grid-template-columns:1.5fr 1fr; gap:20px; align-items:center; margin-bottom:16px; }
+  .hero h2 { color:#fff; font-size:26px; }
+  .hero p { color:#dbe8f5; margin:0 0 10px; }
+  .hero img { width:100%; border-radius:12px; display:block; }
+  .hero .etiquette { display:inline-block; background:var(--cyan); color:var(--bleu); font-weight:700; font-size:14px; padding:4px 10px; border-radius:20px; margin-bottom:10px; }
+  @media (max-width:700px) { .hero { grid-template-columns:1fr; } }
+  .etapes-ia { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; }
+  .etapes-ia > div { display:flex; gap:12px; align-items:flex-start; }
+  .etapes-ia .num { width:40px; height:40px; border-radius:50%; background:var(--cyan); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; }
+  a.bouton { display:inline-flex; align-items:center; gap:8px; text-decoration:none; background:var(--bleu2); color:#fff; border-radius:8px; padding:12px 18px; font-size:17px; font-weight:600; }
+  a.bouton.vert { background:var(--vert); }
+  a.bouton svg { width:20px; height:20px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  .carte { background:#fff; border-radius:12px; padding:18px 20px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  h2 { margin:0 0 12px; font-size:21px; color:var(--bleu); }
+  h3 { margin:16px 0 8px; font-size:18px; color:var(--bleu); }
+  label { display:block; font-weight:600; margin-top:10px; }
+  input, select, textarea { width:100%; padding:11px; font-size:17px; border:1px solid #c5cbd3; border-radius:8px; margin:5px 0 4px; font-family:inherit; background:#fff; }
+  textarea { min-height:80px; }
+  button { background:var(--bleu2); color:#fff; border:none; border-radius:8px; padding:12px 18px; font-size:17px; cursor:pointer; }
+  button.sec { background:var(--clair); color:var(--bleu); }
+  button.petit { padding:7px 12px; font-size:15px; }
+  button.danger { background:#fbeaea; color:var(--rouge); }
+  button:disabled { opacity:.5; }
+  .ligne-boutons { display:flex; gap:10px; justify-content:space-between; margin-top:18px; flex-wrap:wrap; }
+  .grille { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  .grille3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 14px; }
+  @media (max-width:640px) { .grille, .grille3 { grid-template-columns:1fr; } }
+  .etapes { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+  .etapes span { flex:1; min-width:90px; text-align:center; padding:8px 4px; border-radius:8px; background:#dde3ea; color:var(--gris); font-size:14px; font-weight:600; }
+  .etapes span.actif { background:var(--bleu2); color:#fff; }
+  .etapes span.fait { background:var(--clair); color:var(--bleu); }
+  .choix { display:flex; gap:10px; flex-wrap:wrap; margin:6px 0; }
+  .choix label { flex:1; min-width:120px; margin:0; font-weight:600; text-align:center; border:2px solid #c5cbd3; border-radius:10px; padding:12px 8px; cursor:pointer; background:#fff; }
+  .choix input { display:none; }
+  .choix label:has(input:checked) { border-color:var(--bleu2); background:var(--clair); color:var(--bleu); }
+  .offres { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  .offre { border:2px solid #d5dbe3; border-radius:12px; padding:16px; cursor:pointer; background:#fff; }
+  .offre.choisie { border-color:var(--bleu2); background:var(--clair); }
+  .offre .gamme { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--bleu2); }
+  .offre .nom { font-weight:700; font-size:18px; margin:4px 0; }
+  .prix { font-size:30px; font-weight:800; color:var(--bleu); }
+  .prix small { font-size:14px; font-weight:600; color:var(--gris); }
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:7px 6px; border-bottom:1px solid #eef0f3; text-align:left; vertical-align:top; font-size:15px; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .info { background:var(--clair); border-radius:10px; padding:12px 14px; margin:10px 0; }
+  .alerte { background:#fff4e5; border-left:4px solid var(--orange); border-radius:8px; padding:10px 14px; margin:10px 0; }
+  .ok { color:var(--vert-texte); font-weight:600; }
+  .msg { color:var(--rouge); font-weight:600; }
+  .petit-texte { font-size:14px; color:var(--gris); }
+  .badge { display:inline-block; font-size:13px; font-weight:700; padding:2px 8px; border-radius:10px; background:var(--clair); color:var(--bleu); }
+  .badge.orange { background:#fff0de; color:var(--orange); }
+  .atouts { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-top:10px; }
+  .atouts > div { background:var(--clair); border-radius:14px; padding:14px; font-size:15px; display:flex; gap:12px; align-items:center; }
+  .atouts b { display:block; color:var(--bleu); font-size:17px; }
+  .onglets { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .onglets button { background:#fff; color:var(--bleu); border:1px solid var(--bleu2); }
+  .onglets button.actif { background:var(--bleu2); color:#fff; }
+  .edit td input, .edit td select { padding:6px; font-size:14px; margin:0; min-width:60px; }
+  .scroll { overflow-x:auto; }
+  .photos-admin img { max-width:220px; max-height:220px; border-radius:8px; margin:4px; }
+  .illus { width:100%; height:auto; display:block; }
+  .mini { background:#fff; border-radius:12px; padding:8px; }
+  .mini svg { width:100%; height:auto; display:block; }
+  .cadre-illus { background:#fff; border-radius:16px; padding:14px; }
+  .souffle path { stroke-dasharray:10 14; animation:souffle 1.6s linear infinite; }
+  .souffle path:nth-child(2) { animation-delay:-.5s; } .souffle path:nth-child(3) { animation-delay:-1s; }
+  @keyframes souffle { to { stroke-dashoffset:-48; } }
+  .pulse { transform-box:fill-box; transform-origin:center; animation:pulse 2.4s ease-in-out infinite; }
+  .pulse.d1 { animation-delay:-.8s; } .pulse.d2 { animation-delay:-1.6s; }
+  @keyframes pulse { 0%, 100% { opacity:.4; transform:scale(.8); } 50% { opacity:1; transform:scale(1.1); } }
+  .barre { transform-box:fill-box; transform-origin:bottom; animation:pousse 1.4s ease-out both; }
+  .barre.d1 { animation-delay:.15s; } .barre.d2 { animation-delay:.3s; } .barre.d3 { animation-delay:.45s; }
+  @keyframes pousse { from { transform:scaleY(0); } }
+  .flotte { animation:flotte 4s ease-in-out infinite; }
+  .flotte.d1 { animation-delay:-2s; }
+  @keyframes flotte { 50% { transform:translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .illus * { animation:none !important; } }
+  footer { text-align:center; padding:20px; font-size:14px; color:var(--gris); }
+  footer a { color:var(--gris); }
+  footer { background:#fff; border-top:4px solid var(--cyan); margin-top:20px; }
+  .pied { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; text-align:left; color:var(--texte); }
+  .accueil-hero h2 { font-size:32px; line-height:1.2; }
+  .collage { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .collage .cadre-illus { padding:8px; }
+  .collage .cadre-illus:first-child { grid-column:1 / 3; }
+  .pole { background:#fff; border-radius:14px; padding:16px; box-shadow:0 1px 4px rgba(14,58,95,.10); display:flex; flex-direction:column; gap:10px; }
+  .pole h3 { margin:0; font-size:20px; }
+  .pole p { margin:0; color:var(--gris); }
+  .pole .lien { margin-top:auto; align-self:flex-start; }
+  .chiffres { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; background:var(--bleu); border-radius:14px; padding:18px; margin-bottom:16px; }
+  .chiffres div { color:#dbe8f5; font-size:15px; }
+  .chiffres b { display:block; color:#fff; font-size:26px; }
+  .chiffres b span { color:var(--cyan); }
+</style>
+</head>
+<body>
+<header>
+  <div class="haut">
+    <a class="marque" href="#" id="lienAccueil"><svg role="img" aria-label="SoluIA" style="width:58px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="14 6 112 128"><path d="M70 12 L120 41 L120 99 L70 128 L20 99 L20 41 Z" fill="#E8F1FA" stroke="#1F6FB2" stroke-width="7" stroke-linejoin="round"/><g fill="none" stroke="#18A9D8" stroke-width="6" stroke-linecap="round"><path d="M36 50 H82 a9 9 0 1 0 -9 -9"/><path d="M36 66 H94 a8 8 0 1 1 -8 8"/><path d="M44 82 H62"/></g><path d="M56 100 l9 9 l20 -20" fill="none" stroke="#3BA55C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="nom">Solu<span>IA</span></div><div class="slogan">Climatisation &amp; intelligence artificielle</div></div></a>
+    <button id="btnDeconnexion" class="petit sec" hidden>Se déconnecter</button>
+  </div>
+</header>
+<nav class="nav-site"><div class="int">
+  <button data-vue="accueil">Accueil</button>
+  <button data-vue="clim">Devis climatisation</button>
+  <button data-vue="ia">Intégration de l'IA en entreprise</button>
+  <button data-vue="apps">Applications sur mesure</button>
+</div></nav>
+<main id="app"></main>
+<footer>
+  <div class="pied">
+    <div><b>SoluIA</b> · Climatisation &amp; intelligence artificielle<br>Claudy Emplit · Région de Namur et Charleroi</div>
+    <div><a href="mailto:claudy.emplit@gmail.com">claudy.emplit@gmail.com</a> · <a href="tel:+32498817542">0498 81 75 42</a></div>
+  </div>
+  <div style="margin-top:10px">© 2026 SoluIA · <a href="#" id="lienAdmin">Espace installateur</a></div>
+</footer>
+
+<script>
+const app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const euro = n => (Math.round(n)).toLocaleString('fr-BE') + ' €';
+const euro2 = n => Number(n).toLocaleString('fr-BE', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' €';
+const kw = n => Number(n).toLocaleString('fr-BE', { maximumFractionDigits:1 }) + ' kW';
+let sb = null, cat = null;
+
+// ---------- État du devis ----------
+const devis = {
+  etape: 1,
+  type: 'mono',                         // mono | multi
+  pieces: 2,
+  piece: { usage:'Chambre', surface:25, hauteur:2.5, orientation:'S', vitrage:3, personnes:2, appareils:0 },
+  plus10: true,
+  besoin: null,
+  classe: null,
+  offreId: null,
+  install: { derriere:'oui', position:'sol', longueur:5, beton:'non', alim:'non', gravite:'oui' },
+  photos: { interieur:null, exterieur:null, tableau:null },
+  options: {},
+  contact: { nom:'', email:'', telephone:'', adresse:'', message:'' }
+};
+
+devis.multi = [0, 1, 2].map(() => ({ usage:'Chambre', surface:15, hauteur:2.5, orientation:'S', vitrage:2, personnes:1, appareils:0 }));
+devis.besoinsMulti = [];
+devis.multiDepasse = false;
+const UI_MULTI = { froid:2.5, chaud:3.2 };   // unité intérieure SRK 25 ZS d'un multi-split
+
+// ---------- Calculs ----------
+const APPORT = { N:50, E:200, S:250, O:250 };
+function calculBesoin(p) {
+  const h = (Number(p.hauteur) || 2.5) / 2.5;
+  const s = Number(p.surface) || 0;
+  const froid = ( (Number(p.vitrage)||0) * APPORT[p.orientation] * 0.6   // vitrage au soleil
+    + s * 6 * h                                                         // pertes murs + vitrage
+    + (Number(p.personnes)||0) * 130                                    // occupants
+    + s * 8                                                             // éclairage LED
+    + (Number(p.appareils)||0) * 150                                    // ordinateurs, TV
+    + (Number(p.personnes)||0) * 142.5 ) * 1.10;                         // air neuf + marge 10 %
+  const chaud = s * 60 * h;
+  return { froid: froid / 1000, chaud: chaud / 1000 };
+}
+function classeConseillee(b) {
+  const classes = [...new Set(cat.offres.filter(o => o.pieces === 1).map(o => o.classe))].sort((a, c) => a - c);
+  for (const c of classes) {
+    const os = cat.offres.filter(o => o.pieces === 1 && o.classe === c);
+    if (Math.min(...os.map(o => o.p_froid)) >= b.froid && Math.min(...os.map(o => o.p_chaud)) >= b.chaud) return c;
+  }
+  return null;
+}
+const tauxTVA = () => devis.plus10 ? cat.reglages.tva_reduite : cat.reglages.tva_normale;
+const ttc = htva => htva * (1 + tauxTVA() / 100);
+const sup = code => cat.supplements.find(s => s.code === code);
+function coutAnnuel(o) {
+  const surf = devis.type === 'mono' ? Number(devis.piece.surface) : devis.multi.slice(0, o.pieces).reduce((a, pm) => a + (Number(pm.surface) || 0), 0);
+  const r = cat.reglages;
+  return (r.besoin_froid_m2 * surf / o.seer + r.besoin_chaud_m2 * surf / o.scop) * r.prix_kwh;
+}
+function offresProposees() {
+  if (devis.type === 'multi') return cat.offres.filter(o => o.pieces === Number(devis.pieces));
+  return cat.offres.filter(o => o.pieces === 1 && o.classe === devis.classe);
+}
+const offreChoisie = () => cat.offres.find(o => o.id === devis.offreId);
+
+function lignesDevis() {
+  const o = offreChoisie();
+  const L = [{ code:null, libelle: o.nom + ' posé', qte:1, prix:o.prix_htva }];
+  const i = devis.install;
+  const ajoute = (code, qte = 1) => { const s = sup(code); if (s && qte > 0) L.push({ code, libelle:s.libelle, qte, unite:s.unite, prix:s.prix_htva * qte, visite:s.visite }); };
+  if (i.derriere === 'non') {
+    if (i.position === 'sol') ajoute('sol');
+    if (i.position === 'hauteur') ajoute('hauteur');
+    if (i.position === 'toiture') ajoute('toiture');
+    const extra = Math.max(0, Math.ceil((Number(i.longueur) || 0) - o.liaison_m));
+    if (extra > 0) ajoute('metre_supp', extra);
+  }
+  if (i.beton === 'oui') ajoute('beton', o.pieces);
+  if (i.alim === 'oui') ajoute('alim');
+  if (i.gravite === 'non') ajoute('pompe', o.pieces);
+  if ((sup('deplacement')?.prix_htva || 0) > 0) ajoute('deplacement');
+  cat.supplements.filter(s => s.type === 'option' && devis.options[s.code]).forEach(s => ajoute(s.code));
+  return L;
+}
+function visiteNecessaire(L) {
+  const i = devis.install;
+  return L.some(l => l.visite) || i.beton === 'je ne sais pas' || (devis.type === 'multi' && devis.multiDepasse) || (!devis.photos.interieur && !devis.photos.exterieur);
+}
+
+// ---------- Parcours client ----------
+const ETAPES = ['Votre pièce', 'Le modèle', 'L\'installation', 'Photos', 'Votre devis'];
+function bandeau() {
+  return `<div class="etapes">${ETAPES.map((e, i) => `<span class="${i + 1 === devis.etape ? 'actif' : i + 1 < devis.etape ? 'fait' : ''}">${i + 1}. ${e}</span>`).join('')}</div>`;
+}
+let erreurCatalogue = '';
+function afficher() {
+  window.scrollTo(0, 0);
+  document.querySelectorAll('.nav-site button').forEach(b => b.classList.toggle('actif', b.dataset.vue === 'clim'));
+  if (!cat) { app.innerHTML = `<p class="carte msg">${erreurCatalogue || 'Chargement…'}</p>`; return; }
+  [etape1, etape2, etape3, etape4, etape5][devis.etape - 1]();
+}
+function radios(nom, valeurs, courant) {
+  return `<div class="choix">${valeurs.map(([v, l]) => `<label><input type="radio" name="${nom}" value="${esc(v)}" ${String(v) === String(courant) ? 'checked' : ''}>${l}</label>`).join('')}</div>`;
+}
+const valRadio = nom => document.querySelector(`input[name="${nom}"]:checked`)?.value;
+
+const ICONES = {
+  garantie: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  outil: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  suivi: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  relance: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v5"/>',
+  dossier: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  devis: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  taches: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+  formation: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  telephone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  cadenas: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  calcul: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h2"/>',
+  ecran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  formulaire: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  chantier: '<path d="M3 21h18M6 21V11l6-5 6 5v10"/><path d="M10 21v-5h4v5"/>',
+  graphique: '<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+  equipe: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.5-4.5 4-4.5s3 1.5 3 4.5"/>',
+  telephone2: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'
+};
+const icone = (nom, couleur = 'r-bleu') => `<div class="rond ${couleur}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[nom]}</svg></div>`;
+const iconeSeule = nom => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[nom]}</svg>`;
+
+function accueilAtouts() {
+  return `<div class="atouts">
+    <div>${icone('garantie', 'r-vert')}<div><b>5 ans de garantie</b>Mitsubishi Heavy Industries</div></div>
+    <div>${icone('horloge', 'r-cyan')}<div><b>Prix immédiat</b>sans attendre une visite</div></div>
+    <div>${icone('outil', 'r-marine')}<div><b>20 ans de métier</b>un frigoriste qualifié pose votre clim</div></div>
+    <div>${icone('suivi', 'r-bleu')}<div><b>Un vrai suivi</b>réponse à chaque demande sous 2 jours ouvrables</div></div>
+  </div>`;
+}
+
+// ---------- Illustrations ----------
+const ILLUS_CLIM = `<svg class="illus" viewBox="0 0 320 210" role="img" aria-label="Climatiseur mural qui souffle de l'air frais">
+  <rect x="0" y="0" width="320" height="210" rx="14" fill="#E8F1FA"/>
+  <g class="flotte">
+    <rect x="50" y="26" width="220" height="70" rx="18" fill="#fff" stroke="#0E3A5F" stroke-width="3"/>
+    <path d="M66 78 H254" stroke="#c9dcef" stroke-width="3" stroke-linecap="round"/>
+    <path d="M70 86 Q160 98 250 86" fill="none" stroke="#0E3A5F" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="246" cy="44" r="4" fill="#3BA55C"/>
+    <text x="70" y="52" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0E3A5F">Solu<tspan fill="#18A9D8">IA</tspan></text>
+  </g>
+  <g class="souffle" fill="none" stroke="#18A9D8" stroke-width="4" stroke-linecap="round">
+    <path d="M100 108 C 110 130, 90 145, 110 168"/>
+    <path d="M160 110 C 170 132, 150 148, 170 172"/>
+    <path d="M220 108 C 230 130, 210 145, 230 168"/>
+  </g>
+  <g class="flotte d1">
+    <circle cx="272" cy="160" r="30" fill="#0E3A5F"/>
+    <text x="272" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#fff">22°</text>
+  </g>
+</svg>`;
+
+const ILLUS_IA = `<svg class="illus" viewBox="0 0 320 220" role="img" aria-label="Ordinateur avec un assistant IA qui trie les mails et prépare des réponses">
+  <rect x="0" y="0" width="320" height="220" rx="14" fill="#E8F1FA"/>
+  <g stroke="#18A9D8" stroke-width="2" opacity=".6"><path d="M40 40 L80 70 M280 36 L250 70 M36 170 L70 150 M286 168 L252 150"/></g>
+  <circle class="pulse" cx="40" cy="40" r="9" fill="#18A9D8"/><circle class="pulse d1" cx="280" cy="36" r="9" fill="#3BA55C"/>
+  <circle class="pulse d2" cx="36" cy="170" r="8" fill="#1F6FB2"/><circle class="pulse d1" cx="286" cy="168" r="8" fill="#18A9D8"/>
+  <rect x="70" y="40" width="180" height="120" rx="10" fill="#0E3A5F"/>
+  <rect x="80" y="50" width="160" height="100" rx="6" fill="#fff"/>
+  <path d="M56 160 H264 L278 178 H42 Z" fill="#1F6FB2"/>
+  <g class="flotte">
+    <rect x="90" y="60" width="92" height="22" rx="8" fill="#E8F1FA"/>
+    <path d="M98 67 h40 M98 75 h60" stroke="#5f6b7a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="flotte d1">
+    <rect x="138" y="90" width="92" height="22" rx="8" fill="#18A9D8"/>
+    <path d="M146 97 h50 M146 105 h34" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect x="90" y="120" width="24" height="18" rx="3" fill="none" stroke="#1F6FB2" stroke-width="2.5"/><path d="M90 123 l12 8 l12 -8" fill="none" stroke="#1F6FB2" stroke-width="2.5"/>
+  <circle cx="218" cy="129" r="11" fill="#3BA55C"/><path d="M212 129 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="pulse" d="M160 22 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" fill="#18A9D8"/>
+</svg>`;
+
+const ILLUS_APPS = `<svg class="illus" viewBox="0 0 320 220" role="img" aria-label="Tablette et téléphone affichant une application avec un tableau de bord">
+  <rect x="0" y="0" width="320" height="220" rx="14" fill="#E8F1FA"/>
+  <rect x="24" y="24" width="210" height="160" rx="12" fill="#0E3A5F"/>
+  <rect x="32" y="32" width="194" height="144" rx="6" fill="#fff"/>
+  <rect x="32" y="32" width="194" height="20" rx="6" fill="#1F6FB2"/><rect x="32" y="44" width="194" height="8" fill="#1F6FB2"/>
+  <circle cx="44" cy="42" r="4" fill="#fff"/>
+  <rect x="42" y="62" width="54" height="34" rx="6" fill="#E8F1FA"/><rect x="102" y="62" width="54" height="34" rx="6" fill="#E8F1FA"/><rect x="162" y="62" width="54" height="34" rx="6" fill="#E8F1FA"/>
+  <path d="M50 74 h30 M50 84 h20 M110 74 h30 M110 84 h20 M170 74 h30 M170 84 h20" stroke="#1F6FB2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M42 166 H216" stroke="#c9dcef" stroke-width="2"/>
+  <rect class="barre" x="52" y="130" width="22" height="36" rx="3" fill="#18A9D8"/>
+  <rect class="barre d1" x="86" y="114" width="22" height="52" rx="3" fill="#1F6FB2"/>
+  <rect class="barre d2" x="120" y="122" width="22" height="44" rx="3" fill="#18A9D8"/>
+  <rect class="barre d3" x="154" y="104" width="22" height="62" rx="3" fill="#3BA55C"/>
+  <g class="flotte">
+    <rect x="214" y="70" width="82" height="136" rx="14" fill="#0E3A5F"/>
+    <rect x="220" y="80" width="70" height="112" rx="6" fill="#fff"/>
+    <rect x="228" y="90" width="54" height="10" rx="3" fill="#E8F1FA"/><rect x="228" y="106" width="54" height="10" rx="3" fill="#E8F1FA"/><rect x="228" y="122" width="54" height="10" rx="3" fill="#E8F1FA"/>
+    <rect x="228" y="146" width="54" height="16" rx="5" fill="#3BA55C"/>
+    <path d="M249 154 l3 3 l6 -6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>`;
+
+const ILLUS_POINTS = {"mail":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Mails triés automatiquement, urgences en premier\"><g class=\"flotte\"><rect x=\"22\" y=\"18\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#fff\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/><path d=\"M22 20 l17 11 l17 -11\" fill=\"none\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/></g><g class=\"flotte d1\"><rect x=\"22\" y=\"46\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#fff\" stroke=\"#E08A2E\" stroke-width=\"2.5\"/><path d=\"M22 48 l17 11 l17 -11\" fill=\"none\" stroke=\"#E08A2E\" stroke-width=\"2.5\"/></g><g class=\"flotte\"><rect x=\"22\" y=\"74\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#fff\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/><path d=\"M22 76 l17 11 l17 -11\" fill=\"none\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/></g><circle class=\"pulse\" cx=\"58\" cy=\"48\" r=\"6\" fill=\"#E08A2E\"/><path d=\"M66 59 H104\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><path d=\"M98 53 l8 6 l-8 6\" fill=\"none\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"112\" y=\"16\" width=\"72\" height=\"34\" rx=\"6\" fill=\"#fff6ec\" stroke=\"#E08A2E\" stroke-width=\"2.5\"/><text x=\"148\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#E08A2E\">URGENT</text><rect x=\"112\" y=\"60\" width=\"72\" height=\"34\" rx=\"6\" fill=\"#E8F1FA\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/><text x=\"148\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#1F6FB2\">À TRAITER</text></svg>","relance":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Réponses préparées et relances programmées\"><g class=\"flotte\"><rect x=\"14\" y=\"14\" width=\"96\" height=\"28\" rx=\"10\" fill=\"#E8F1FA\"/><path d=\"M24 24h56M24 32h40\" stroke=\"#5f6b7a\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g class=\"flotte d1\"><rect x=\"44\" y=\"52\" width=\"96\" height=\"28\" rx=\"10\" fill=\"#18A9D8\"/><path d=\"M54 62h60M54 70h44\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><circle cx=\"160\" cy=\"62\" r=\"26\" fill=\"#fff\" stroke=\"#0E3A5F\" stroke-width=\"3\"/><path d=\"M160 46 v16 l10 7\" fill=\"none\" stroke=\"#0E3A5F\" stroke-width=\"3\" stroke-linecap=\"round\"/><path class=\"pulse\" d=\"M176 22 a8 8 0 0 1 8 8 v6 l4 5 h-24 l4 -5 v-6 a8 8 0 0 1 8 -8z\" fill=\"#3BA55C\"/></svg>","dossier":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Suivi des projets par étapes\"><rect x=\"14\" y=\"12\" width=\"54\" height=\"86\" rx=\"6\" fill=\"#E8F1FA\"/><rect x=\"14\" y=\"12\" width=\"54\" height=\"12\" rx=\"6\" fill=\"#1F6FB2\"/><rect x=\"76\" y=\"12\" width=\"54\" height=\"86\" rx=\"6\" fill=\"#E8F1FA\"/><rect x=\"76\" y=\"12\" width=\"54\" height=\"12\" rx=\"6\" fill=\"#18A9D8\"/><rect x=\"138\" y=\"12\" width=\"54\" height=\"86\" rx=\"6\" fill=\"#E8F1FA\"/><rect x=\"138\" y=\"12\" width=\"54\" height=\"12\" rx=\"6\" fill=\"#3BA55C\"/><g class=\"flotte\"><rect x=\"20\" y=\"32\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#c9dcef\" stroke-width=\"2\"/><rect x=\"20\" y=\"56\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#c9dcef\" stroke-width=\"2\"/></g><g class=\"flotte d1\"><rect x=\"82\" y=\"32\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#18A9D8\" stroke-width=\"2\"/></g><rect x=\"144\" y=\"32\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#3BA55C\" stroke-width=\"2\"/><path d=\"M157 41 l4 4 l8 -8\" fill=\"none\" stroke=\"#3BA55C\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"144\" y=\"56\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#3BA55C\" stroke-width=\"2\"/><path d=\"M157 65 l4 4 l8 -8\" fill=\"none\" stroke=\"#3BA55C\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>","devis":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Devis préparé à partir des notes de visite\"><rect x=\"20\" y=\"22\" width=\"56\" height=\"70\" rx=\"4\" fill=\"#fff6c9\" stroke=\"#d9c26a\" stroke-width=\"2\"/><path d=\"M28 36h40M28 46h32M28 56h38M28 66h26\" stroke=\"#b39b3e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M84 57 H104\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><path d=\"M98 51 l8 6 l-8 6\" fill=\"none\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"flotte\"><rect x=\"114\" y=\"10\" width=\"68\" height=\"90\" rx=\"5\" fill=\"#fff\" stroke=\"#0E3A5F\" stroke-width=\"2.5\"/><rect x=\"114\" y=\"10\" width=\"68\" height=\"16\" rx=\"5\" fill=\"#0E3A5F\"/><text x=\"148\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\">DEVIS</text><path d=\"M122 38h40M122 48h30M122 58h36\" stroke=\"#c9dcef\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"138\" y=\"72\" width=\"38\" height=\"18\" rx=\"4\" fill=\"#3BA55C\"/><text x=\"157\" y=\"85\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\">€</text></g></svg>","taches":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Liste des tâches du jour et rappels\"><rect x=\"16\" y=\"12\" width=\"104\" height=\"86\" rx=\"8\" fill=\"#fff\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/><rect x=\"26\" y=\"26\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#3BA55C\" stroke=\"#3BA55C\" stroke-width=\"2\"/><path d=\"M29 33 l3 3 l6 -6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M48 33 h60\" stroke=\"#c9dcef\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"48\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#3BA55C\" stroke=\"#3BA55C\" stroke-width=\"2\"/><path d=\"M29 55 l3 3 l6 -6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M48 55 h48\" stroke=\"#c9dcef\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"70\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#fff\" stroke=\"#c9dcef\" stroke-width=\"2\"/><path d=\"M48 77 h60\" stroke=\"#0E3A5F\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"flotte\"><rect x=\"132\" y=\"22\" width=\"56\" height=\"58\" rx=\"6\" fill=\"#fff\" stroke=\"#0E3A5F\" stroke-width=\"2.5\"/><rect x=\"132\" y=\"22\" width=\"56\" height=\"16\" rx=\"6\" fill=\"#18A9D8\"/><text x=\"160\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"24\" font-weight=\"800\" fill=\"#0E3A5F\">9h</text></g></svg>","formation":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Formation de l'équipe sur ses propres cas\"><rect x=\"56\" y=\"10\" width=\"110\" height=\"64\" rx=\"6\" fill=\"#0E3A5F\"/><rect x=\"62\" y=\"16\" width=\"98\" height=\"52\" rx=\"3\" fill=\"#fff\"/><rect class=\"barre\" x=\"74\" y=\"44\" width=\"12\" height=\"18\" fill=\"#18A9D8\"/><rect class=\"barre d1\" x=\"92\" y=\"34\" width=\"12\" height=\"28\" fill=\"#1F6FB2\"/><rect class=\"barre d2\" x=\"110\" y=\"26\" width=\"12\" height=\"36\" fill=\"#3BA55C\"/><path d=\"M130 30 h22M130 40 h16\" stroke=\"#c9dcef\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"50\" r=\"11\" fill=\"#1F6FB2\"/><path d=\"M14 98 a16 18 0 0 1 32 0z\" fill=\"#1F6FB2\"/><path d=\"M42 60 L60 46\" stroke=\"#1F6FB2\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"96\" cy=\"88\" r=\"9\" fill=\"#18A9D8\"/><path d=\"M82 110 a14 13 0 0 1 28 0z\" fill=\"#18A9D8\"/><circle cx=\"130\" cy=\"88\" r=\"9\" fill=\"#3BA55C\"/><path d=\"M116 110 a14 13 0 0 1 28 0z\" fill=\"#3BA55C\"/></svg>","calcul":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Calcul de prix en ligne\"><g class=\"flotte\"><rect x=\"22\" y=\"10\" width=\"62\" height=\"90\" rx=\"8\" fill=\"#0E3A5F\"/><rect x=\"30\" y=\"18\" width=\"46\" height=\"18\" rx=\"3\" fill=\"#E8F1FA\"/><text x=\"72\" y=\"32\" text-anchor=\"end\" font-family=\"Arial\" font-size=\"12\" font-weight=\"700\" fill=\"#0E3A5F\">1 529</text><rect x=\"30\" y=\"44\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"46\" y=\"44\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"62\" y=\"44\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"30\" y=\"60\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"46\" y=\"60\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"62\" y=\"60\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"30\" y=\"76\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"46\" y=\"76\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fff\"/><rect x=\"62\" y=\"76\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#3BA55C\"/></g><path d=\"M94 55 H112\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><path d=\"M106 49 l8 6 l-8 6\" fill=\"none\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"flotte d1\"><path d=\"M122 34 h50 l14 22 l-14 22 h-50 z\" fill=\"#3BA55C\"/><circle cx=\"130\" cy=\"56\" r=\"4\" fill=\"#fff\"/><text x=\"161\" y=\"61\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\">€ TTC</text></g></svg>","formulaire":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Demande envoyée depuis un téléphone avec photos\"><g class=\"flotte\"><rect x=\"30\" y=\"6\" width=\"58\" height=\"98\" rx=\"10\" fill=\"#0E3A5F\"/><rect x=\"35\" y=\"14\" width=\"48\" height=\"80\" rx=\"4\" fill=\"#fff\"/><rect x=\"40\" y=\"20\" width=\"38\" height=\"8\" rx=\"2\" fill=\"#E8F1FA\"/><rect x=\"40\" y=\"32\" width=\"38\" height=\"8\" rx=\"2\" fill=\"#E8F1FA\"/><rect x=\"40\" y=\"44\" width=\"38\" height=\"20\" rx=\"2\" fill=\"#E8F1FA\"/><rect x=\"40\" y=\"70\" width=\"38\" height=\"14\" rx=\"4\" fill=\"#3BA55C\"/></g><path d=\"M98 55 H118\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><path d=\"M112 49 l8 6 l-8 6\" fill=\"none\" stroke=\"#18A9D8\" stroke-width=\"3\" stroke-linecap=\"round\"/><g class=\"flotte d1\"><rect x=\"128\" y=\"30\" width=\"56\" height=\"44\" rx=\"8\" fill=\"#1F6FB2\"/><circle cx=\"156\" cy=\"52\" r=\"13\" fill=\"#fff\"/><circle cx=\"156\" cy=\"52\" r=\"7\" fill=\"#18A9D8\"/><rect x=\"138\" y=\"24\" width=\"16\" height=\"8\" rx=\"2\" fill=\"#1F6FB2\"/></g></svg>","chantier":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Suivi de chantier avec étapes et photos\"><path d=\"M20 96 V54 L56 26 L92 54 V96 Z\" fill=\"#E8F1FA\" stroke=\"#0E3A5F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"46\" y=\"66\" width=\"20\" height=\"30\" fill=\"#1F6FB2\"/><rect x=\"104\" y=\"14\" width=\"82\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/><circle cx=\"118\" cy=\"32\" r=\"7\" fill=\"#3BA55C\"/><path d=\"M115 32 l2 2 l4 -4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"130\" y=\"36\" font-family=\"Arial\" font-size=\"11\" fill=\"#0E3A5F\">Visite</text><circle cx=\"118\" cy=\"56\" r=\"7\" fill=\"#3BA55C\"/><path d=\"M115 56 l2 2 l4 -4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"130\" y=\"60\" font-family=\"Arial\" font-size=\"11\" fill=\"#0E3A5F\">Pose</text><circle cx=\"118\" cy=\"80\" r=\"7\" fill=\"#c9dcef\"/><text x=\"130\" y=\"84\" font-family=\"Arial\" font-size=\"11\" fill=\"#0E3A5F\">Réception</text><circle class=\"pulse\" cx=\"118\" cy=\"80\" r=\"10\" fill=\"none\" stroke=\"#18A9D8\" stroke-width=\"2\"/></svg>","equipe":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Questionnaire avec notes et avis\"><rect x=\"40\" y=\"8\" width=\"120\" height=\"96\" rx=\"8\" fill=\"#fff\" stroke=\"#0E3A5F\" stroke-width=\"2.5\"/><rect x=\"80\" y=\"2\" width=\"40\" height=\"12\" rx=\"4\" fill=\"#0E3A5F\"/><path d=\"M52 32 h40\" stroke=\"#c9dcef\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"104\" cy=\"32\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"114\" cy=\"32\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"124\" cy=\"32\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"134\" cy=\"32\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"144\" cy=\"32\" r=\"4\" fill=\"#c9dcef\"/><path d=\"M52 58 h40\" stroke=\"#c9dcef\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"104\" cy=\"58\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"114\" cy=\"58\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"124\" cy=\"58\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"134\" cy=\"58\" r=\"4\" fill=\"#c9dcef\"/><circle cx=\"144\" cy=\"58\" r=\"4\" fill=\"#c9dcef\"/><path d=\"M52 84 h40\" stroke=\"#c9dcef\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"104\" cy=\"84\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"114\" cy=\"84\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"124\" cy=\"84\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"134\" cy=\"84\" r=\"4\" fill=\"#18A9D8\"/><circle cx=\"144\" cy=\"84\" r=\"4\" fill=\"#18A9D8\"/><g class=\"flotte\"><circle cx=\"176\" cy=\"84\" r=\"14\" fill=\"#3BA55C\"/><path d=\"M170 84 l4 4 l8 -8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>","graphique":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Tableau de bord avec chiffres clés\"><rect x=\"10\" y=\"10\" width=\"180\" height=\"90\" rx=\"8\" fill=\"#fff\" stroke=\"#1F6FB2\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"20\" width=\"44\" height=\"22\" rx=\"4\" fill=\"#E8F1FA\"/><text x=\"42\" y=\"36\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"800\" fill=\"#0E3A5F\">12</text><rect x=\"20\" y=\"48\" width=\"44\" height=\"22\" rx=\"4\" fill=\"#E8F1FA\"/><text x=\"42\" y=\"64\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"800\" fill=\"#3BA55C\">+8%</text><path d=\"M76 90 H180\" stroke=\"#c9dcef\" stroke-width=\"2\"/><rect class=\"barre\" x=\"82\" y=\"64\" width=\"16\" height=\"26\" rx=\"2\" fill=\"#18A9D8\"/><rect class=\"barre d1\" x=\"104\" y=\"50\" width=\"16\" height=\"40\" rx=\"2\" fill=\"#1F6FB2\"/><rect class=\"barre d2\" x=\"126\" y=\"58\" width=\"16\" height=\"32\" rx=\"2\" fill=\"#18A9D8\"/><rect class=\"barre d3\" x=\"148\" y=\"36\" width=\"16\" height=\"54\" rx=\"2\" fill=\"#3BA55C\"/><path d=\"M84 52 L112 38 L134 46 L162 24\" fill=\"none\" stroke=\"#0E3A5F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>","cadenas":"<svg viewBox=\"0 0 200 110\" role=\"img\" aria-label=\"Espace sécurisé avec identifiant et mot de passe\"><rect x=\"30\" y=\"12\" width=\"110\" height=\"86\" rx=\"10\" fill=\"#fff\" stroke=\"#0E3A5F\" stroke-width=\"2.5\"/><circle cx=\"85\" cy=\"34\" r=\"11\" fill=\"#1F6FB2\"/><path d=\"M69 58 a16 14 0 0 1 32 0z\" fill=\"#1F6FB2\"/><rect x=\"44\" y=\"64\" width=\"82\" height=\"10\" rx=\"3\" fill=\"#E8F1FA\"/><rect x=\"44\" y=\"80\" width=\"82\" height=\"10\" rx=\"3\" fill=\"#E8F1FA\"/><g class=\"flotte\"><rect x=\"142\" y=\"52\" width=\"40\" height=\"34\" rx=\"6\" fill=\"#3BA55C\"/><path d=\"M150 52 v-8 a12 12 0 0 1 24 0 v8\" fill=\"none\" stroke=\"#3BA55C\" stroke-width=\"5\"/><circle cx=\"162\" cy=\"68\" r=\"4\" fill=\"#fff\"/></g></svg>"};
+const mini = k => `<div class="mini">${ILLUS_POINTS[k] || ''}</div>`;
+
+// ---------- Onglet 2 : intégration de l'IA ----------
+const CONTACT_MAIL = 'claudy.emplit@gmail.com';
+const CONTACT_TEL = '0498 81 75 42';
+function vueIA() {
+  const services = [
+    ['mail', 'r-bleu', 'Tri des mails', 'Vos mails classés automatiquement, les urgences repérées en premier.'],
+    ['relance', 'r-cyan', 'Réponses et relances', 'Réponses types et brouillons préparés par l\'IA, relances programmées pour ne rien oublier.'],
+    ['dossier', 'r-marine', 'Suivi des projets', 'Étapes, documents, échéances et prochaines actions de chaque dossier client, avec un résumé de l\'historique.'],
+    ['devis', 'r-vert', 'Aide aux devis', 'Modèles, descriptifs et métrés préparés à partir de vos notes de visite, relance des devis en attente.'],
+    ['taches', 'r-cyan', 'Tâches quotidiennes', 'La liste du jour établie à partir de vos mails et de vos dossiers, le planning et les rappels.'],
+    ['formation', 'r-bleu', 'Formation', 'Vos équipes formées sur leurs propres cas, pour utiliser l\'IA en autonomie.']
+  ];
+  const sujet = encodeURIComponent('Diagnostic IA gratuit');
+  app.innerHTML = `
+  <section class="hero">
+    <div>
+      <span class="etiquette">Diagnostic gratuit et sans engagement</span>
+      <h2>Intégration de l'IA en entreprise</h2>
+      <p>J'aide les petites entreprises, en particulier les entreprises techniques (installateurs, artisans, bureaux d'études), à gagner du temps au quotidien grâce à l'intelligence artificielle.</p>
+      <p>Des outils simples, construits sur vos propres cas, pour que votre équipe se concentre sur son métier.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="bouton vert" href="mailto:${CONTACT_MAIL}?subject=${sujet}">${iconeSeule('mail')} Demander mon diagnostic</a>
+      </div>
+    </div>
+    <div class="cadre-illus">${ILLUS_IA}</div>
+  </section>
+  <section class="carte"><h2>Ce que l'IA peut faire pour vous</h2>
+    <div class="services">${services.map(([ic, c, t, d]) => `<div class="service" style="background:var(--clair);box-shadow:none">${mini(ic)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  </section>
+  <section class="carte"><h2>Comment ça se passe</h2>
+    <div class="etapes-ia">
+      <div><div class="num">1</div><div><b>Diagnostic gratuit</b><br><span class="petit-texte">Nous regardons ensemble où votre équipe perd du temps : mails, devis, suivi des dossiers.</span></div></div>
+      <div><div class="num">2</div><div><b>Mise en place</b><br><span class="petit-texte">J'installe et je règle des outils adaptés à votre métier et à vos logiciels.</span></div></div>
+      <div><div class="num">3</div><div><b>Formation et suivi</b><br><span class="petit-texte">Votre équipe apprend à s'en servir, et je reste disponible pour ajuster.</span></div></div>
+    </div>
+    <div class="info" style="display:flex;gap:12px;align-items:center;margin-top:16px">${icone('cadenas', 'r-marine')}<div><b>L'IA prépare, vous validez.</b> Vos données restent encadrées par écrit, dans le respect du RGPD.</div></div>
+  </section>
+  <section class="carte"><h2>Parlons de votre entreprise</h2>
+    <p>Le premier diagnostic est <b>gratuit et sans engagement</b>. Contactez-moi :</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="bouton" href="mailto:${CONTACT_MAIL}?subject=${sujet}">${iconeSeule('mail')} ${CONTACT_MAIL}</a>
+      <a class="bouton vert" href="tel:+32498817542">${iconeSeule('telephone')} ${CONTACT_TEL}</a>
+    </div>
+    <p class="petit-texte" style="margin-top:12px">Claudy Emplit · 20 ans de terrain dans le froid et la climatisation, formateur.</p>
+  </section>`;
+}
+
+// ---------- Onglet 3 : applications sur mesure ----------
+function vueApps() {
+  const exemples = [
+    ['calcul', 'r-bleu', 'Devis et calculateurs', 'Vos clients obtiennent un prix en ligne, calculé avec vos propres règles et vos tarifs.'],
+    ['formulaire', 'r-cyan', 'Demandes et formulaires', 'Demandes d\'intervention, de devis ou de SAV, avec photos, reçues directement dans votre espace.'],
+    ['chantier', 'r-marine', 'Suivi de chantiers et d\'interventions', 'Étapes, documents, photos et échéances de chaque chantier, au même endroit.'],
+    ['equipe', 'r-vert', 'Enquêtes et questionnaires', 'Questionnaires clients ou enquêtes internes anonymes, avec les résultats regroupés.'],
+    ['graphique', 'r-cyan', 'Tableaux de bord', 'Vos chiffres clés, vos demandes et vos actions suivis d\'un coup d\'œil.'],
+    ['cadenas', 'r-bleu', 'Espaces sécurisés', 'Un espace réservé à votre équipe ou à vos clients, avec identifiant et mot de passe.']
+  ];
+  const atouts = [
+    ['outil', 'r-marine', 'Fait pour votre métier', 'Pas un logiciel générique : l\'outil suit votre façon de travailler.'],
+    ['telephone2', 'r-cyan', 'Sur tous les écrans', 'Téléphone, tablette et ordinateur, sans rien installer.'],
+    ['suivi', 'r-vert', 'Facile à faire évoluer', 'Vos prix, vos questions et vos réglages se modifient sans toucher au code.']
+  ];
+  const sujet = encodeURIComponent('Projet d\'application sur mesure');
+  app.innerHTML = `
+  <section class="hero">
+    <div>
+      <span class="etiquette">Étude de votre projet gratuite</span>
+      <h2>Création d'applications sur mesure</h2>
+      <p>Je crée des applications web simples et pratiques pour les petites entreprises : un outil pensé pour votre métier, qui vous fait gagner du temps au quotidien.</p>
+      <p>Exemple concret : l'onglet <b>Devis climatisation</b> de ce site est une application que j'ai conçue, avec calcul de puissance, prix en ligne, photos et espace de gestion.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="bouton vert" href="mailto:${CONTACT_MAIL}?subject=${sujet}">${iconeSeule('mail')} Parler de mon projet</a>
+      </div>
+    </div>
+    <div class="cadre-illus">${ILLUS_APPS}</div>
+  </section>
+  <section class="carte"><h2>Ce que je peux créer pour vous</h2>
+    <div class="services">${exemples.map(([ic, c, t, d]) => `<div class="service" style="background:var(--clair);box-shadow:none">${mini(ic)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  </section>
+  <section class="carte"><h2>Pourquoi une application sur mesure ?</h2>
+    <div class="atouts">${atouts.map(([ic, c, t, d]) => `<div>${icone(ic, c)}<div><b>${t}</b>${d}</div></div>`).join('')}</div>
+  </section>
+  <section class="carte"><h2>Comment ça se passe</h2>
+    <div class="etapes-ia">
+      <div><div class="num">1</div><div><b>Étude du besoin</b><br><span class="petit-texte">Gratuite : vous m'expliquez ce qui vous fait perdre du temps et ce que l'outil doit faire.</span></div></div>
+      <div><div class="num">2</div><div><b>Maquette</b><br><span class="petit-texte">Vous voyez les écrans avant la construction et vous les validez.</span></div></div>
+      <div><div class="num">3</div><div><b>Construction et mise en ligne</b><br><span class="petit-texte">L'application est créée, testée avec vous, puis mise en ligne.</span></div></div>
+      <div><div class="num">4</div><div><b>Formation et suivi</b><br><span class="petit-texte">Je vous montre comment l'utiliser et je reste disponible pour la faire évoluer.</span></div></div>
+    </div>
+  </section>
+  <section class="carte"><h2>Parlons de votre projet</h2>
+    <p>L'étude de votre besoin est <b>gratuite et sans engagement</b>. Contactez-moi :</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="bouton" href="mailto:${CONTACT_MAIL}?subject=${sujet}">${iconeSeule('mail')} ${CONTACT_MAIL}</a>
+      <a class="bouton vert" href="tel:+32498817542">${iconeSeule('telephone')} ${CONTACT_TEL}</a>
+    </div>
+  </section>`;
+}
+
+// ---------- Page d'accueil ----------
+function vueAccueil() {
+  const sujet = encodeURIComponent('Prise de contact via le site SoluIA');
+  app.innerHTML = `
+  <section class="hero accueil-hero">
+    <div>
+      <span class="etiquette">Frigoriste depuis 20 ans · Outils numériques sur mesure</span>
+      <h2>Des solutions concrètes pour votre confort et votre entreprise</h2>
+      <p>SoluIA réunit deux métiers : la pose de climatisation par un frigoriste qualifié, et des outils numériques qui font gagner du temps aux petites entreprises, grâce à l'intelligence artificielle.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="bouton vert" href="#climatisation" data-aller="clim">${iconeSeule('calcul')} Mon prix climatisation</a>
+        <a class="bouton" href="#contact" data-aller="contact" style="background:#fff;color:var(--bleu)">Me contacter</a>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="cadre-illus">${ILLUS_CLIM}</div>
+      <div class="cadre-illus">${ILLUS_IA}</div>
+      <div class="cadre-illus">${ILLUS_APPS}</div>
+    </div>
+  </section>
+
+  <section class="chiffres">
+    <div><b>20 <span>ans</span></b>de terrain en froid et climatisation</div>
+    <div><b>5 <span>ans</span></b>de garantie sur les Mitsubishi Heavy</div>
+    <div><b>2 <span>min</span></b>pour obtenir un prix climatisation en ligne</div>
+    <div><b>0 <span>€</span></b>pour le diagnostic IA et l'étude de votre projet</div>
+  </section>
+
+  <section class="carte"><h2>Trois services, un seul interlocuteur</h2>
+    <div class="services">
+      <div class="pole">${mini_illus(ILLUS_CLIM)}<h3>Climatisation</h3><p>Monosplit ou multi-split Mitsubishi Heavy, posé par un frigoriste. Prix TTC en ligne, offre définitive souvent sans visite.</p><a class="bouton lien" href="#climatisation" data-aller="clim">Calculer mon prix →</a></div>
+      <div class="pole">${mini_illus(ILLUS_IA)}<h3>Intégration de l'IA</h3><p>Tri des mails, relances, devis, suivi des dossiers : l'IA prépare, vous validez. Diagnostic gratuit et sans engagement.</p><a class="bouton lien" href="#ia" data-aller="ia">Découvrir →</a></div>
+      <div class="pole">${mini_illus(ILLUS_APPS)}<h3>Applications sur mesure</h3><p>Devis en ligne, formulaires, suivi de chantiers, tableaux de bord : un outil pensé pour votre métier.</p><a class="bouton lien" href="#applications" data-aller="apps">Découvrir →</a></div>
+    </div>
+  </section>
+
+  <section class="carte"><h2>Qui suis-je ?</h2>
+    <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+      ${icone('outil', 'r-marine')}
+      <div style="flex:1;min-width:240px">
+        <p style="margin-top:0">Je m'appelle <b>Claudy Emplit</b>. Frigoriste depuis près de 20 ans, j'ai été technicien itinérant, responsable SAV puis responsable de projet en froid commercial et industriel. Je forme aussi les futurs monteurs en climatisation et pompes à chaleur.</p>
+        <p style="margin-bottom:0">Sur le terrain, j'ai construit mes propres outils de chiffrage, de bilans et d'offres avec l'IA. Aujourd'hui, je mets cette double expérience au service des particuliers et des petites entreprises : <b>du concret, sans jargon</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="carte" id="contact"><h2>Contact</h2>
+    <p>Une question, un projet de climatisation ou d'outil numérique ? Écrivez-moi ou appelez-moi.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="bouton" href="mailto:${CONTACT_MAIL}?subject=${sujet}">${iconeSeule('mail')} ${CONTACT_MAIL}</a>
+      <a class="bouton vert" href="tel:+32498817542">${iconeSeule('telephone')} ${CONTACT_TEL}</a>
+    </div>
+    <p class="petit-texte" style="margin-top:12px">Région de Namur et Charleroi.</p>
+  </section>`;
+}
+const mini_illus = svg => `<div class="mini">${svg}</div>`;
+
+// ---------- Navigation entre les onglets ----------
+const HASH_VUES = { '#climatisation': 'clim', '#ia': 'ia', '#applications': 'apps' };
+let vue = HASH_VUES[location.hash] || 'accueil';
+function montrerVue(v) {
+  vue = v;
+  document.querySelectorAll('.nav-site button').forEach(b => b.classList.toggle('actif', b.dataset.vue === v));
+  const actif = document.querySelector('.nav-site button.actif'); if (actif) actif.parentElement.scrollLeft = actif.offsetLeft - 10;
+  const hash = { clim:'#climatisation', ia:'#ia', apps:'#applications' }[v];
+  history.replaceState(null, '', hash || location.pathname + location.search);
+  window.scrollTo(0, 0);
+  if (v === 'ia') vueIA(); else if (v === 'apps') vueApps(); else if (v === 'accueil') vueAccueil(); else afficher();
+}
+document.querySelectorAll('.nav-site button').forEach(b => b.onclick = () => montrerVue(b.dataset.vue));
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-aller]');
+  if (!a) return;
+  e.preventDefault();
+  if (a.dataset.aller === 'contact') { const c = $('contact'); if (c) c.scrollIntoView({ behavior:'smooth' }); return; }
+  if (a.dataset.aller === 'clim') devis.etape = 1;
+  montrerVue(a.dataset.aller);
+});
+
+function formPiece(pfx, p) {
+  return `<div class="grille">
+        <div><label>Type de pièce</label><select id="${pfx}usage">${['Chambre', 'Séjour', 'Bureau', 'Cuisine', 'Autre'].map(u => `<option ${u === p.usage ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
+        <div><label>Surface (m²)</label><input id="${pfx}surface" type="number" min="5" max="150" value="${p.surface}"></div>
+        <div><label>Hauteur sous plafond (m)</label><input id="${pfx}hauteur" type="number" step="0.1" min="2" max="5" value="${p.hauteur}"></div>
+        <div><label>Surface vitrée (m²)</label><input id="${pfx}vitrage" type="number" step="0.5" min="0" max="40" value="${p.vitrage}"></div>
+        <div><label>Nombre de personnes</label><input id="${pfx}personnes" type="number" min="0" max="20" value="${p.personnes}"></div>
+        <div><label>Ordinateurs, TV…</label><input id="${pfx}appareils" type="number" min="0" max="20" value="${p.appareils}"></div>
+      </div>
+      <label>Orientation des fenêtres</label>
+      ${radios(pfx + 'orientation', [['N', 'Nord'], ['E', 'Est'], ['S', 'Sud'], ['O', 'Ouest']], p.orientation)}`;
+}
+function lirePiece(pfx, p) {
+  if (!$(pfx + 'surface')) return p;
+  return Object.assign(p, {
+    usage: $(pfx + 'usage').value, surface: Number($(pfx + 'surface').value), hauteur: Number($(pfx + 'hauteur').value),
+    vitrage: Number($(pfx + 'vitrage').value), personnes: Number($(pfx + 'personnes').value), appareils: Number($(pfx + 'appareils').value),
+    orientation: valRadio(pfx + 'orientation') || 'S'
+  });
+}
+
+function etape1() {
+  const p = devis.piece;
+  app.innerHTML = `<section class="hero">
+    <div>
+      <span class="etiquette">Prix en ligne en 2 minutes</span>
+      <h2>Votre climatisation posée par un frigoriste</h2>
+      <p>Décrivez votre pièce, choisissez votre modèle et recevez tout de suite un prix TTC, pose comprise. L'offre définitive suit, souvent sans visite grâce à vos photos.</p>
+    </div>
+    <div class="cadre-illus">${ILLUS_CLIM}</div>
+  </section>
+  ${bandeau()}
+  <section class="carte">
+    <h2>Combien de pièces voulez-vous climatiser ?</h2>
+    ${radios('type', [['mono', 'Une pièce'], ['multi2', 'Deux pièces'], ['multi3', 'Trois pièces']], devis.type === 'mono' ? 'mono' : 'multi' + devis.pieces)}
+    <div id="blocMono">
+      <h3>Votre pièce</h3>
+      ${formPiece('', p)}
+    </div>
+    <div id="blocMulti">
+      <div class="info">Un multi-split relie plusieurs unités intérieures de 2,5 kW à une seule unité extérieure. Décrivez chaque pièce : nous vérifions que la puissance convient pour chacune.</div>
+      <div id="piecesMulti"></div>
+    </div>
+    <h3>Votre logement a-t-il plus de 10 ans ?</h3>
+    ${radios('plus10', [['oui', 'Oui (TVA 6 %)'], ['non', 'Non (TVA 21 %)']], devis.plus10 ? 'oui' : 'non')}
+    <div class="ligne-boutons"><span></span><button id="suivant">Voir les modèles →</button></div>
+  </section>
+  <section class="carte"><h2>Pourquoi SoluIA ?</h2>${accueilAtouts()}</section>`;
+
+  let nbAffiche = 0;
+  const majType = () => {
+    const t = valRadio('type');
+    $('blocMono').hidden = t !== 'mono';
+    $('blocMulti').hidden = t === 'mono';
+    for (let k = 0; k < nbAffiche; k++) lirePiece('m' + k + '_', devis.multi[k]);
+    nbAffiche = t === 'multi3' ? 3 : t === 'multi2' ? 2 : 0;
+    $('piecesMulti').innerHTML = devis.multi.slice(0, nbAffiche).map((pm, k) => `<h3>Pièce ${k + 1}</h3>${formPiece('m' + k + '_', pm)}`).join('');
+  };
+  document.querySelectorAll('input[name="type"]').forEach(r => r.onchange = majType);
+  majType();
+
+  $('suivant').onclick = () => {
+    const t = valRadio('type');
+    devis.type = t === 'mono' ? 'mono' : 'multi';
+    devis.pieces = t === 'multi3' ? 3 : 2;
+    devis.plus10 = valRadio('plus10') === 'oui';
+    if (devis.type === 'mono') {
+      Object.assign(devis.piece, {
+        usage: $('usage').value, surface: Number($('surface').value), hauteur: Number($('hauteur').value),
+        vitrage: Number($('vitrage').value), personnes: Number($('personnes').value), appareils: Number($('appareils').value),
+        orientation: valRadio('orientation') || 'S'
+      });
+      if (!(devis.piece.surface > 0)) { alert('Indiquez la surface de la pièce.'); return; }
+      devis.besoin = calculBesoin(devis.piece);
+      devis.classe = classeConseillee(devis.besoin);
+    } else {
+      const salles = devis.multi.slice(0, devis.pieces);
+      salles.forEach((pm, k) => lirePiece('m' + k + '_', pm));
+      if (salles.some(pm => !(pm.surface > 0))) { alert('Indiquez la surface de chaque pièce.'); return; }
+      devis.besoinsMulti = salles.map(calculBesoin);
+    }
+    const prop = devis.type === 'mono' && devis.classe === null ? [] : offresProposees();
+    if (!prop.find(o => o.id === devis.offreId)) devis.offreId = prop[0]?.id || null;
+    devis.etape = 2; afficher();
+  };
+}
+
+function etape2() {
+  let entete = '';
+  if (devis.type === 'mono') {
+    const b = devis.besoin;
+    entete = `<div class="info">Besoin estimé pour votre ${esc(devis.piece.usage.toLowerCase())} de ${devis.piece.surface} m² : <b>${kw(b.froid)} en froid</b> et <b>${kw(b.chaud)} en chaud</b>.
+      ${devis.classe ? `Nous vous conseillons la puissance <b>${kw(devis.classe / 10)}</b>.` : ''}</div>`;
+    if (!devis.classe) {
+      app.innerHTML = `${bandeau()}<section class="carte"><h2>Un projet sur mesure</h2>${entete}
+        <div class="alerte">Votre pièce demande plus de puissance que nos modèles muraux standard. Nous vous proposerons une solution adaptée après une visite technique gratuite.</div>
+        <div class="ligne-boutons"><button class="sec" id="retour">← Modifier ma pièce</button></div></section>`;
+      $('retour').onclick = () => { devis.etape = 1; afficher(); };
+      return;
+    }
+  }
+  const prop = offresProposees();
+  if (devis.type === 'multi') {
+    const ue = prop[0];
+    const tot = devis.besoinsMulti.reduce((a, b) => ({ froid: a.froid + b.froid, chaud: a.chaud + b.chaud }), { froid:0, chaud:0 });
+    const tropPiece = devis.besoinsMulti.map(b => b.froid > UI_MULTI.froid || b.chaud > UI_MULTI.chaud);
+    const tropTotal = ue ? tot.froid > ue.p_froid * 1.3 : false;
+    devis.multiDepasse = tropPiece.some(x => x) || tropTotal;
+    entete = `<div class="info"><b>Besoins estimés par pièce</b> (unités intérieures de ${kw(UI_MULTI.froid)}) :
+      <table style="margin-top:6px">${devis.besoinsMulti.map((b, k) => { const pm = devis.multi[k]; return `<tr><td>Pièce ${k + 1} · ${esc(pm.usage)} ${pm.surface} m²</td><td class="num">${kw(b.froid)} froid / ${kw(b.chaud)} chaud</td><td class="num">${tropPiece[k] ? '<span class="badge orange">trop juste</span>' : '<span class="badge">OK</span>'}</td></tr>`; }).join('')}</table></div>
+      ${devis.multiDepasse ? `<div class="alerte">${tropPiece.some(x => x) ? 'Au moins une pièce demande plus que 2,5 kW : il faudra une unité intérieure plus puissante pour celle-ci. ' : ''}${tropTotal ? 'L\'ensemble des pièces demande plus que ce que l\'unité extérieure peut fournir. ' : ''}Nous adapterons la solution lors d'une visite technique gratuite ; le prix ci-dessous est indicatif.</div>` : ''}`;
+  }
+  const classes = [...new Set(cat.offres.filter(o => o.pieces === 1).map(o => o.classe))].sort((a, c) => a - c);
+  let comparaison = '';
+  const std = prop.find(o => o.gamme === 'Standard'), conf = prop.find(o => o.gamme === 'Confort');
+  if (std && conf) {
+    const eco = coutAnnuel(std) - coutAnnuel(conf);
+    const diff = ttc(conf.prix_htva) - ttc(std.prix_htva);
+    comparaison = eco > 0 ? `<div class="info">Le modèle Confort coûte <b>${euro(diff)}</b> de plus à l'achat et consomme moins : environ <b>${euro(eco)} d'économie par an</b>, soit un surcoût remboursé en <b>${(diff / eco).toLocaleString('fr-BE', { maximumFractionDigits:1 })} ans</b> et environ <b>${euro(eco * 15 - diff)}</b> gagnés sur 15 ans.</div>` : '';
+  }
+  app.innerHTML = `${bandeau()}
+  <section class="carte">
+    <h2>Choisissez votre modèle</h2>
+    ${entete}
+    ${devis.type === 'mono' ? `<label>Puissance</label><select id="classe">${classes.map(c => `<option value="${c}" ${c === devis.classe ? 'selected' : ''}>${kw(c / 10)}${c === classeConseillee(devis.besoin) ? ' (conseillée)' : ''}</option>`).join('')}</select>` : ''}
+    <div class="offres" style="margin-top:12px">
+      ${prop.map(o => `<div class="offre ${o.id === devis.offreId ? 'choisie' : ''}" data-id="${o.id}">
+        <div class="gamme">${esc(o.gamme)}</div>
+        <div class="nom">${esc(o.nom)}</div>
+        <div class="prix">${euro(ttc(o.prix_htva))} <small>TTC posé, TVA ${tauxTVA()} %</small></div>
+        <table>
+          <tr><td>Puissance froid / chaud</td><td class="num">${kw(o.p_froid)} / ${kw(o.p_chaud)}</td></tr>
+          <tr><td>Efficacité SEER / SCOP</td><td class="num">${String(o.seer).replace('.', ',')} / ${String(o.scop).replace('.', ',')}</td></tr>
+          <tr><td>Bruit intérieur</td><td class="num">dès ${o.bruit_int} dB(A)</td></tr>
+          <tr><td>Bruit extérieur</td><td class="num">${o.bruit_ext} dB(A)</td></tr>
+          <tr><td>Électricité par an (estimation)</td><td class="num">${euro(coutAnnuel(o))}</td></tr>
+          <tr><td>Garantie</td><td class="num">${esc(o.garantie || '')}</td></tr>
+        </table>
+      </div>`).join('') || '<p>Aucun modèle disponible pour ce choix.</p>'}
+    </div>
+    ${comparaison}
+    <p class="petit-texte"><b>Inclus :</b> unité intérieure et extérieure, télécommande, ${prop[0] ? prop[0].liaison_m + ' m de liaison frigorifique isolée' + (prop[0].pieces > 1 ? ' (au total)' : '') : 'liaison frigorifique'}, console murale, goulotte, câble de liaison, câble d'alimentation de l'unité extérieure, évacuation des condensats, mise en service. Pose dos à dos, unité extérieure fixée au mur à hauteur d'homme.</p>
+    <div class="ligne-boutons"><button class="sec" id="retour">← Retour</button><button id="suivant" ${prop.length ? '' : 'disabled'}>Continuer →</button></div>
+  </section>`;
+  document.querySelectorAll('.offre').forEach(d => d.onclick = () => { devis.offreId = d.dataset.id; etape2(); });
+  if ($('classe')) $('classe').onchange = e => { devis.classe = Number(e.target.value); devis.offreId = offresProposees()[0]?.id; etape2(); };
+  $('retour').onclick = () => { devis.etape = 1; afficher(); };
+  $('suivant').onclick = () => { if (!devis.offreId) return; devis.etape = 3; afficher(); };
+}
+
+function etape3() {
+  const i = devis.install;
+  const o = offreChoisie();
+  app.innerHTML = `${bandeau()}
+  <section class="carte">
+    <h2>Votre installation</h2>
+    <h3>L'unité extérieure peut-elle être fixée sur le mur, juste derrière l'unité intérieure, à hauteur d'homme ?</h3>
+    ${radios('derriere', [['oui', 'Oui'], ['non', 'Non']], i.derriere)}
+    <div id="blocNon">
+      <label>Où sera placée l'unité extérieure ?</label>
+      ${radios('position', [['sol', 'Au sol'], ['mur', 'Sur un autre mur'], ['hauteur', 'En hauteur'], ['toiture', 'Sur le toit']], i.position)}
+      <label>Longueur estimée entre l'unité intérieure et l'unité extérieure (m)</label>
+      <input id="longueur" type="number" min="1" max="50" value="${i.longueur}">
+      <div class="petit-texte">${o.liaison_m} m sont inclus. Au-delà : ${euro(ttc(sup('metre_supp')?.prix_htva || 0))} TTC par mètre.</div>
+    </div>
+    <h3>Le mur à traverser est-il en béton ?</h3>
+    ${radios('beton', [['non', 'Non (brique, bloc, bois)'], ['oui', 'Oui, béton'], ['je ne sais pas', 'Je ne sais pas']], i.beton)}
+    <h3>Faut-il tirer une alimentation électrique depuis le tableau ?</h3>
+    ${radios('alim', [['non', 'Non, je m\'en occupe'], ['oui', 'Oui, à prévoir']], i.alim)}
+    <h3>L'eau de condensation peut-elle s'écouler naturellement vers l'extérieur (en pente) ?</h3>
+    ${radios('gravite', [['oui', 'Oui'], ['non', 'Non, il faut une pompe']], i.gravite)}
+    <div class="ligne-boutons"><button class="sec" id="retour">← Retour</button><button id="suivant">Continuer →</button></div>
+  </section>`;
+  const maj = () => { $('blocNon').hidden = valRadio('derriere') !== 'non'; };
+  document.querySelectorAll('input[name="derriere"]').forEach(r => r.onchange = maj);
+  maj();
+  const lire = () => Object.assign(i, {
+    derriere: valRadio('derriere'), position: valRadio('position') || 'sol', longueur: Number($('longueur').value) || 0,
+    beton: valRadio('beton'), alim: valRadio('alim'), gravite: valRadio('gravite')
+  });
+  $('retour').onclick = () => { lire(); devis.etape = 2; afficher(); };
+  $('suivant').onclick = () => { lire(); devis.etape = 4; afficher(); };
+}
+
+function etape4() {
+  const f = devis.photos;
+  const champ = (cle, titre, aide) => `<div class="carte" style="box-shadow:none;border:1px solid #e1e5ea">
+    <b>${titre}</b><div class="petit-texte">${aide}</div>
+    <input type="file" accept="image/*" id="ph_${cle}">
+    <div class="petit-texte">${f[cle] ? '✓ ' + esc(f[cle].name) : ''}</div></div>`;
+  app.innerHTML = `${bandeau()}
+  <section class="carte">
+    <h2>Vos photos</h2>
+    <p>Avec de bonnes photos, nous pouvons confirmer votre devis <b>sans visite sur place</b>.</p>
+    ${champ('interieur', 'Emplacement de l\'unité intérieure', 'Le mur où vous souhaitez la climatisation, avec un peu de recul.')}
+    ${champ('exterieur', 'Emplacement de l\'unité extérieure', 'Le mur extérieur (ou le sol) où viendrait l\'unité extérieure.')}
+    ${champ('tableau', 'Votre tableau électrique', 'Porte ouverte, pour voir les disjoncteurs.')}
+    <div class="petit-texte">Photos de 10 Mo maximum. Sans photo, une visite technique gratuite sera planifiée.</div>
+    <div class="ligne-boutons"><button class="sec" id="retour">← Retour</button><button id="suivant">Voir mon devis →</button></div>
+  </section>`;
+  ['interieur', 'exterieur', 'tableau'].forEach(k => $('ph_' + k).onchange = e => {
+    const fichier = e.target.files[0];
+    if (fichier && fichier.size > 10 * 1024 * 1024) { alert('Cette photo dépasse 10 Mo.'); e.target.value = ''; return; }
+    f[k] = fichier || null; etape4();
+  });
+  $('retour').onclick = () => { devis.etape = 3; afficher(); };
+  $('suivant').onclick = () => { devis.etape = 5; afficher(); };
+}
+
+function etape5() {
+  const o = offreChoisie();
+  const L = lignesDevis();
+  const total = L.filter(l => l.unite !== 'an').reduce((a, l) => a + l.prix, 0);
+  const annuel = L.filter(l => l.unite === 'an');
+  const visite = visiteNecessaire(L);
+  const c = devis.contact;
+  const opts = cat.supplements.filter(s => s.type === 'option');
+  app.innerHTML = `${bandeau()}
+  <section class="carte">
+    <h2>Votre devis indicatif</h2>
+    <table>
+      <tr><th>Description</th><th class="num">Prix TTC</th></tr>
+      ${L.filter(l => l.unite !== 'an').map(l => `<tr><td>${esc(l.libelle)}${l.qte > 1 ? ` (× ${l.qte}${l.unite === 'm' ? ' m' : ''})` : ''}${l.visite ? ' <span class="badge orange">sur visite</span>' : ''}</td><td class="num">${l.visite && !l.prix ? 'à définir' : euro(ttc(l.prix))}</td></tr>`).join('')}
+      <tr><td><b>Total TTC (TVA ${tauxTVA()} %)</b></td><td class="num"><b class="prix" style="font-size:24px">${euro(ttc(total))}</b></td></tr>
+      ${annuel.map(l => `<tr><td>${esc(l.libelle)}</td><td class="num">${euro(ttc(l.prix))} / an</td></tr>`).join('')}
+    </table>
+    ${visite
+      ? `<div class="alerte">Votre installation demande une <b>visite technique gratuite</b> avant l'offre définitive. Le prix final peut être ajusté après la visite.</div>`
+      : `<div class="info">Si vos photos confirment l'installation, vous recevrez votre <b>offre définitive sans visite</b>, sous 2 jours ouvrables.</div>`}
+    ${opts.length ? `<h3>Options</h3>${opts.map(s => `<label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" data-opt="${s.code}" style="width:auto" ${devis.options[s.code] ? 'checked' : ''}> ${esc(s.libelle)} : ${euro(ttc(s.prix_htva))}${s.unite === 'an' ? ' par an' : ''}</label>`).join('')}` : ''}
+    <p class="petit-texte">Prix indicatif établi d'après vos réponses. TVA 6 % réservée aux habitations de plus de 10 ans (21 % sinon). Acompte de 30 % à la signature de l'offre définitive, solde à la mise en service.</p>
+  </section>
+  <section class="carte">
+    <h2>Recevoir mon offre</h2>
+    <div class="grille">
+      <div><label>Nom et prénom *</label><input id="nom" value="${esc(c.nom)}" autocomplete="name"></div>
+      <div><label>Commune *</label><input id="adresse" value="${esc(c.adresse)}" placeholder="ex. 5651 Tarcienne"></div>
+      <div><label>Adresse mail</label><input id="email" type="email" value="${esc(c.email)}" autocomplete="email"></div>
+      <div><label>Téléphone</label><input id="telephone" type="tel" value="${esc(c.telephone)}" autocomplete="tel"></div>
+    </div>
+    <label>Un message, une précision ?</label><textarea id="message">${esc(c.message)}</textarea>
+    <label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="consent" style="width:auto;margin-top:4px">
+      <span>J'accepte que mes coordonnées et mes photos soient utilisées uniquement pour établir et suivre mon devis. Elles ne sont jamais transmises à des tiers et sont supprimées sur simple demande.</span></label>
+    <p id="msg" class="msg"></p>
+    <div class="ligne-boutons"><button class="sec" id="retour">← Retour</button><button id="envoyer">Envoyer ma demande</button></div>
+  </section>`;
+  const lire = () => Object.assign(c, { nom:$('nom').value.trim(), adresse:$('adresse').value.trim(), email:$('email').value.trim(), telephone:$('telephone').value.trim(), message:$('message').value.trim() });
+  document.querySelectorAll('[data-opt]').forEach(cb => cb.onchange = () => { lire(); devis.options[cb.dataset.opt] = cb.checked; etape5(); });
+  $('retour').onclick = () => { lire(); devis.etape = 4; afficher(); };
+  $('envoyer').onclick = async () => {
+    lire();
+    if (!c.nom || !c.adresse || (!c.email && !c.telephone)) { $('msg').textContent = 'Indiquez votre nom, votre commune et une adresse mail ou un téléphone.'; return; }
+    if (!$('consent').checked) { $('msg').textContent = 'Merci de cocher la case d\'accord pour l\'utilisation de vos données.'; return; }
+    $('envoyer').disabled = true; $('msg').textContent = '';
+    try {
+      const dossier = crypto.randomUUID();
+      const chemins = [];
+      for (const [k, fichier] of Object.entries(devis.photos)) {
+        if (!fichier) continue;
+        const ext = (fichier.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'jpg';
+        const chemin = `${dossier}/${k}.${ext}`;
+        const { error } = await sb.storage.from('photos').upload(chemin, fichier, { contentType: fichier.type || 'image/jpeg' });
+        if (error) throw new Error('Envoi de la photo impossible (' + error.message + ')');
+        chemins.push(chemin);
+      }
+      const { data, error } = await sb.rpc('envoyer_demande', { p: {
+        consentement: true, nom: c.nom, email: c.email, telephone: c.telephone, adresse: c.adresse, message: c.message,
+        plus_10_ans: devis.plus10, offre_id: devis.offreId, visite,
+        piece: devis.type === 'mono' ? { ...devis.piece, besoin_froid_kw: Number(devis.besoin.froid.toFixed(2)), besoin_chaud_kw: Number(devis.besoin.chaud.toFixed(2)) } : { pieces: devis.pieces, detail: devis.multi.slice(0, devis.pieces).map((pm, k) => ({ ...pm, besoin_froid_kw: Number(devis.besoinsMulti[k].froid.toFixed(2)), besoin_chaud_kw: Number(devis.besoinsMulti[k].chaud.toFixed(2)) })) },
+        installation: devis.install,
+        supplements: L.filter(l => l.code).map(l => ({ code: l.code, qte: l.qte })),
+        photos: chemins
+      } });
+      if (error) throw error;
+      app.innerHTML = `<section class="carte"><h2>Merci, votre demande est envoyée !</h2>
+        <p class="ok">Prix indicatif : ${euro(data.total_ttc)} TTC.</p>
+        <p>${data.visite ? 'Nous vous contactons sous 2 jours ouvrables pour planifier une visite technique gratuite.' : 'Nous vérifions vos photos et vous envoyons votre offre définitive sous 2 jours ouvrables.'}</p>
+        <button class="sec" onclick="location.reload()">Faire un autre devis</button></section>`;
+      window.scrollTo(0, 0);
+    } catch (e) {
+      $('msg').textContent = 'L\'envoi n\'a pas abouti : ' + e.message + '. Réessayez dans un instant.';
+      $('envoyer').disabled = false;
+    }
+  };
+}
+
+// ---------- Espace installateur ----------
+let ongletAdmin = 'demandes';
+function connexion() {
+  app.innerHTML = `<section class="carte" style="max-width:460px;margin:20px auto">
+    <h2>Espace installateur</h2>
+    <label>Adresse mail</label><input id="email" type="email">
+    <label>Mot de passe</label><input id="mdp" type="password">
+    <p id="msg" class="msg"></p>
+    <div class="ligne-boutons"><button class="sec" id="retour">← Retour au site</button><button id="login">Se connecter</button></div>
+  </section>`;
+  $('retour').onclick = () => { devis.etape = 1; afficher(); };
+  $('login').onclick = async () => {
+    const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('mdp').value });
+    if (error) { $('msg').textContent = 'Connexion refusée.'; return; }
+    admin();
+  };
+}
+
+async function admin() {
+  $('btnDeconnexion').hidden = false;
+  const onglets = [['demandes', 'Demandes'], ['offres', 'Modèles et prix'], ['supplements', 'Suppléments et options'], ['reglages', 'Réglages']];
+  app.innerHTML = `<nav class="onglets">${onglets.map(([k, l]) => `<button data-o="${k}" class="${k === ongletAdmin ? 'actif' : ''}">${l}</button>`).join('')}</nav><div id="contenu">Chargement…</div>`;
+  document.querySelectorAll('.onglets button').forEach(b => b.onclick = () => { ongletAdmin = b.dataset.o; admin(); });
+  try {
+    if (ongletAdmin === 'demandes') await adminDemandes();
+    else if (ongletAdmin === 'offres') await adminOffres();
+    else if (ongletAdmin === 'supplements') await adminSupplements();
+    else await adminReglages();
+  } catch (e) { $('contenu').innerHTML = `<p class="msg">Erreur : ${esc(e.message)}</p>`; }
+}
+
+async function adminDemandes() {
+  const { data, error } = await sb.from('demandes').select('*').order('cree_le', { ascending:false });
+  if (error) throw error;
+  const statuts = ['reçue', 'visite', 'offre envoyée', 'acceptée', 'posée', 'refusée'];
+  $('contenu').innerHTML = `<section class="carte"><h2>Demandes (${data.length})</h2>
+    ${data.map(d => `<div style="border-bottom:1px solid #e5e8ec;padding:10px 0">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <div><b>${esc(d.nom)}</b> · ${esc(d.adresse)} <span class="petit-texte">· ${new Date(d.cree_le).toLocaleString('fr-BE')}</span><br>
+          ${esc(d.offre_nom)} · <b>${euro2(d.total_ttc)} TTC</b> (TVA ${d.tva} %) ${d.visite_necessaire ? '<span class="badge orange">visite</span>' : '<span class="badge">sans visite</span>'}</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <select data-statut="${d.id}" style="width:auto">${statuts.map(s => `<option ${s === d.statut ? 'selected' : ''}>${s}</option>`).join('')}</select>
+          <button class="petit sec" data-detail="${d.id}">Détails</button>
+        </div>
+      </div>
+      <div id="det_${d.id}" hidden></div>
+    </div>`).join('') || '<p>Aucune demande pour l\'instant.</p>'}</section>`;
+  document.querySelectorAll('[data-statut]').forEach(s => s.onchange = async () => {
+    const { error } = await sb.from('demandes').update({ statut: s.value }).eq('id', s.dataset.statut);
+    if (error) alert(error.message);
+  });
+  document.querySelectorAll('[data-detail]').forEach(b => b.onclick = async () => {
+    const d = data.find(x => x.id === b.dataset.detail);
+    const zone = $('det_' + d.id);
+    if (!zone.hidden) { zone.hidden = true; return; }
+    const urls = [];
+    for (const ch of d.photos || []) {
+      const { data: u } = await sb.storage.from('photos').createSignedUrl(ch, 3600);
+      if (u) urls.push(u.signedUrl);
+    }
+    const i = d.installation || {}, p = d.piece || {};
+    zone.innerHTML = `<div class="info">
+      <b>Contact :</b> ${esc(d.email)} · ${esc(d.telephone)}<br>
+      <b>Pièce :</b> ${p.pieces ? p.pieces + ' pièces (multi-split)' + (p.detail || []).map((r, k) => `<br>&nbsp;&nbsp;Pièce ${k + 1} : ${esc(r.usage)} ${r.surface} m², h ${r.hauteur} m, vitrage ${r.vitrage} m² ${esc(r.orientation)}, ${r.personnes} pers., ${r.appareils} appareils → ${r.besoin_froid_kw} kW froid / ${r.besoin_chaud_kw} kW chaud`).join('') : `${esc(p.usage)} ${p.surface} m², h ${p.hauteur} m, vitrage ${p.vitrage} m² ${esc(p.orientation)}, ${p.personnes} pers., ${p.appareils} appareils → besoin ${p.besoin_froid_kw} kW froid / ${p.besoin_chaud_kw} kW chaud`}<br>
+      <b>Installation :</b> UE derrière le mur : ${esc(i.derriere)}${i.derriere === 'non' ? `, position ${esc(i.position)}, ${i.longueur} m` : ''} · béton : ${esc(i.beton)} · alimentation à tirer : ${esc(i.alim)} · écoulement gravitaire : ${esc(i.gravite)}<br>
+      ${d.message ? `<b>Message :</b> ${esc(d.message)}<br>` : ''}
+      <table style="margin-top:8px">${(d.lignes || []).map(l => `<tr><td>${esc(l.libelle)}${l.qte > 1 ? ' × ' + l.qte : ''}</td><td class="num">${euro2(l.prix)} HTVA${l.unite === 'an' ? ' / an' : ''}</td></tr>`).join('')}
+        <tr><td><b>Total</b></td><td class="num"><b>${euro2(d.total_htva)} HTVA · ${euro2(d.total_ttc)} TTC</b></td></tr></table>
+      <div class="photos-admin">${urls.map(u => `<a href="${u}" target="_blank"><img src="${u}" alt="photo"></a>`).join('') || '<i>Pas de photo</i>'}</div>
+      <label>Note interne</label><textarea id="note_${d.id}">${esc(d.note_interne)}</textarea>
+      <div class="ligne-boutons"><button class="petit danger" id="suppr_${d.id}">Supprimer la demande et les photos</button><button class="petit" id="savenote_${d.id}">Enregistrer la note</button></div>
+    </div>`;
+    zone.hidden = false;
+    $('savenote_' + d.id).onclick = async () => {
+      const { error } = await sb.from('demandes').update({ note_interne: $('note_' + d.id).value }).eq('id', d.id);
+      if (error) alert(error.message); else alert('Note enregistrée.');
+    };
+    $('suppr_' + d.id).onclick = async () => {
+      if (!confirm('Supprimer définitivement cette demande et ses photos ?')) return;
+      if ((d.photos || []).length) await sb.storage.from('photos').remove(d.photos);
+      const { error } = await sb.from('demandes').delete().eq('id', d.id);
+      if (error) { alert(error.message); return; }
+      admin();
+    };
+  });
+}
+
+// Tableau modifiable générique
+function tableEditable(titre, table, cle, lignes, cols, apres) {
+  return `<section class="carte"><h2>${titre}</h2><div class="scroll"><table class="edit">
+    <tr>${cols.map(c => `<th>${c.l}</th>`).join('')}<th></th></tr>
+    ${lignes.map((r, n) => `<tr data-n="${n}">${cols.map(c => `<td>${
+      c.t === 'bool' ? `<input type="checkbox" data-k="${c.k}" ${r[c.k] ? 'checked' : ''} style="width:auto">`
+      : c.t === 'select' ? `<select data-k="${c.k}">${c.o.map(v => `<option ${v === r[c.k] ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`
+      : c.t === 'lecture' ? `<span>${c.f(r)}</span>`
+      : `<input data-k="${c.k}" type="${c.t === 'n' ? 'number' : 'text'}" step="any" value="${esc(r[c.k])}" style="min-width:${c.w || 70}px">`
+    }</td>`).join('')}<td><button class="petit" data-save="${table}">OK</button></td></tr>`).join('')}
+  </table></div>${apres || ''}</section>`;
+}
+function brancherSauvegarde(table, cle, lignes, cols, ensuite) {
+  document.querySelectorAll(`[data-save="${table}"]`).forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), r = lignes[Number(tr.dataset.n)];
+    const maj = {};
+    cols.filter(c => c.t !== 'lecture').forEach(c => {
+      const el = tr.querySelector(`[data-k="${c.k}"]`);
+      maj[c.k] = c.t === 'bool' ? el.checked : c.t === 'n' ? (el.value === '' ? null : Number(el.value)) : el.value;
+    });
+    const { error } = await sb.from(table).update(maj).eq(cle, r[cle]);
+    if (error) { alert(error.message); return; }
+    b.textContent = '✓'; setTimeout(() => ensuite ? ensuite() : (b.textContent = 'OK'), 600);
+  });
+}
+
+async function adminOffres() {
+  const [o, r, l] = await Promise.all([
+    sb.from('offres').select('*').order('ordre'),
+    sb.from('reglages').select('*').eq('id', 1).single(),
+    sb.from('liaisons').select('*')
+  ]);
+  if (o.error) throw o.error; if (r.error) throw r.error; if (l.error) throw l.error;
+  const R = r.data, LP = Object.fromEntries(l.data.map(x => [x.section, Number(x.prix_m)]));
+  const calc = x => {
+    const net = x.prix_brut * R.remise + x.pieces * (Number(R.goulotte_ui) + Number(R.condensats_ui)) + x.liaison_m * (Number(R.cable_m) + (LP[x.liaison] || 0)) + Number(R.alimentation) + Number(R.console);
+    const htva = net * (Number(R.coef) + Number(R.divers)) + x.heures_pose * R.taux_horaire;
+    return { net, htva, marge: htva - net - x.heures_pose * R.taux_horaire };
+  };
+  const cols = [
+    { k:'actif', l:'Actif', t:'bool' }, { k:'gamme', l:'Gamme', t:'select', o:['Standard', 'Confort'] },
+    { k:'nom', l:'Nom', w:230 }, { k:'pieces', l:'Pièces', t:'n', w:50 }, { k:'classe', l:'Classe', t:'n', w:55 },
+    { k:'prix_brut', l:'Prix brut', t:'n' }, { k:'liaison', l:'Liaison', t:'select', o:l.data.map(x => x.section) },
+    { k:'liaison_m', l:'m inclus', t:'n', w:50 }, { k:'heures_pose', l:'Heures', t:'n', w:50 },
+    { k:'p_froid', l:'kW froid', t:'n', w:55 }, { k:'p_chaud', l:'kW chaud', t:'n', w:55 }, { k:'seer', l:'SEER', t:'n', w:55 }, { k:'scop', l:'SCOP', t:'n', w:55 },
+    { k:'bruit_int', l:'dB int', t:'n', w:50 }, { k:'bruit_ext', l:'dB ext', t:'n', w:50 }, { k:'ordre', l:'Ordre', t:'n', w:45 },
+    { k:'_p', l:'Vente HTVA · TTC 6 % · marge', t:'lecture', f: x => { const c = calc(x); return `${euro(c.htva)} · ${euro(c.htva * (1 + R.tva_reduite / 100))} · <b>${euro(c.marge)}</b>`; } }
+  ];
+  $('contenu').innerHTML = tableEditable('Modèles et prix', 'offres', 'id', o.data, cols,
+    `<p class="petit-texte">Prix de vente = (brut × ${R.remise} + petit matériel) × (${R.coef} + ${R.divers}) + heures × ${R.taux_horaire} €. Après une modification, appuyez sur OK puis rechargez l'onglet pour voir le nouveau prix.</p>
+     <button id="ajout" class="sec">+ Ajouter un modèle</button>`);
+  brancherSauvegarde('offres', 'id', o.data, cols, admin);
+  $('ajout').onclick = async () => {
+    const { error } = await sb.from('offres').insert({ gamme:'Standard', nom:'Nouveau modèle', prix_brut:0, liaison:'1/4 - 3/8', actif:false, ordre:99 });
+    if (error) alert(error.message); else admin();
+  };
+}
+
+async function adminSupplements() {
+  const { data, error } = await sb.from('supplements').select('*').order('ordre');
+  if (error) throw error;
+  const cols = [
+    { k:'libelle', l:'Libellé', w:260 }, { k:'prix_htva', l:'Prix HTVA', t:'n' }, { k:'unite', l:'Unité', t:'select', o:['forfait', 'm', 'an'] },
+    { k:'visite', l:'Demande une visite', t:'bool' }, { k:'a_verifier', l:'À vérifier', t:'bool' },
+    { k:'_c', l:'Code', t:'lecture', f: x => `<span class="petit-texte">${esc(x.code)}${x.a_verifier ? ' <span class="badge orange">valeur d\'exemple</span>' : ''}</span>` }
+  ];
+  $('contenu').innerHTML = tableEditable('Suppléments et options', 'supplements', 'code', data, cols,
+    `<p class="petit-texte">Les lignes « valeur d'exemple » sont à contrôler. Décochez « À vérifier » une fois le prix confirmé. Un supplément à 0 € avec « Demande une visite » s'affiche « à définir » et déclenche une visite.</p>`);
+  brancherSauvegarde('supplements', 'code', data, cols, admin);
+}
+
+async function adminReglages() {
+  const [r, l] = await Promise.all([sb.from('reglages').select('*').eq('id', 1).single(), sb.from('liaisons').select('*')]);
+  if (r.error) throw r.error; if (l.error) throw l.error;
+  const champs = [
+    ['remise', 'Prix net = brut ×'], ['coef', 'Coefficient de vente matériel'], ['divers', 'Divers (0,02 = 2 %)'], ['taux_horaire', 'Main-d\'œuvre (€/h)'],
+    ['goulotte_ui', 'Goulotte par unité intérieure (€)'], ['condensats_ui', 'Évacuation condensats par unité (€)'], ['cable_m', 'Câble de liaison (€/m)'],
+    ['alimentation', 'Câble d\'alimentation unité ext. (€)'], ['console', 'Console murale (€)'],
+    ['tva_reduite', 'TVA logement + 10 ans (%)'], ['tva_normale', 'TVA logement − 10 ans (%)'], ['prix_kwh', 'Prix du kWh (€)'],
+    ['besoin_froid_m2', 'Besoin de froid (kWh/m²/an)'], ['besoin_chaud_m2', 'Besoin de chaud (kWh/m²/an)']
+  ];
+  $('contenu').innerHTML = `<section class="carte"><h2>Réglages de prix</h2><div class="grille3">
+    ${champs.map(([k, t]) => `<div><label>${t}</label><input data-r="${k}" type="number" step="any" value="${r.data[k]}"></div>`).join('')}</div>
+    <button id="saveR" style="margin-top:12px">Enregistrer les réglages</button> <span id="okR"></span></section>
+    <section class="carte"><h2>Liaisons frigorifiques (€/m)</h2><div class="grille3">
+    ${l.data.map(x => `<div><label>${esc(x.section)}</label><input data-l="${esc(x.section)}" type="number" step="any" value="${x.prix_m}"></div>`).join('')}</div>
+    <button id="saveL" style="margin-top:12px">Enregistrer les liaisons</button> <span id="okL"></span></section>`;
+  $('saveR').onclick = async () => {
+    const maj = {}; document.querySelectorAll('[data-r]').forEach(i => maj[i.dataset.r] = Number(i.value));
+    const { error } = await sb.from('reglages').update(maj).eq('id', 1);
+    $('okR').innerHTML = error ? `<span class="msg">${esc(error.message)}</span>` : '<span class="ok">Enregistré</span>';
+  };
+  $('saveL').onclick = async () => {
+    for (const i of document.querySelectorAll('[data-l]')) {
+      const { error } = await sb.from('liaisons').update({ prix_m: Number(i.value) }).eq('section', i.dataset.l);
+      if (error) { $('okL').innerHTML = `<span class="msg">${esc(error.message)}</span>`; return; }
+    }
+    $('okL').innerHTML = '<span class="ok">Enregistré</span>';
+  };
+}
+
+// ---------- Démarrage ----------
+$('lienAccueil').onclick = e => { e.preventDefault(); montrerVue('accueil'); };
+$('lienAdmin').onclick = async e => {
+  e.preventDefault();
+  const { data } = await sb.auth.getSession();
+  if (data.session) admin(); else connexion();
+};
+$('btnDeconnexion').onclick = async () => { await sb.auth.signOut(); $('btnDeconnexion').hidden = true; devis.etape = 1; afficher(); };
+
+(async () => {
+  if (SUPABASE_URL.startsWith('COLLEZ') || SUPABASE_ANON_KEY.startsWith('COLLEZ')) {
+    app.innerHTML = '<p class="carte msg">Configuration manquante : remplissez SUPABASE_URL et SUPABASE_ANON_KEY en haut du fichier index.html.</p>';
+    return;
+  }
+  sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  if (vue !== 'clim') montrerVue(vue);
+  const { data, error } = await sb.rpc('catalogue');
+  if (error || !data) erreurCatalogue = `Le catalogue n'a pas pu être chargé${error ? ' : ' + esc(error.message) : ''}.`;
+  else cat = data;
+  const { data: s } = await sb.auth.getSession();
+  if (s && s.session) $('btnDeconnexion').hidden = false;
+  montrerVue(vue);
+})();
+</script>
+</body>
+</html>
